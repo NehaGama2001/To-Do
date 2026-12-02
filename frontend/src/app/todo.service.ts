@@ -6,7 +6,7 @@ import { Todo } from './todo.model';
 @Injectable({ providedIn: 'root' })
 export class TodoService {
   private readonly http = inject(HttpClient);
-  readonly apiUrl = 'http://localhost:5000/api/todos';
+  readonly apiUrl = 'https://to-do-irkk.onrender.com/api/todos';
 
   getAll(): Observable<Todo[]> {
     return this.http.get<Todo[]>(this.apiUrl);
