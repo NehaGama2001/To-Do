@@ -10,8 +10,8 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connect
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHealthChecks();
 
-// Allow the Angular dev server to call this API
 builder.Services.AddCors(options =>
     options.AddPolicy("Angular", policy =>
         policy.AllowAnyOrigin()
@@ -31,5 +31,6 @@ app.UseSwaggerUI();
 
 app.UseCors("Angular");
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
