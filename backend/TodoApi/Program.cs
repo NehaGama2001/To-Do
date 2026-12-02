@@ -14,7 +14,7 @@ builder.Services.AddSwaggerGen();
 // Allow the Angular dev server to call this API
 builder.Services.AddCors(options =>
     options.AddPolicy("Angular", policy =>
-        policy.WithOrigins("http://localhost:4200")
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod()));
 
